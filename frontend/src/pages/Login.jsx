@@ -106,6 +106,9 @@ export default function Login() {
         localStorage.setItem("user", JSON.stringify(user));
       }
 
+      // Notify Navbar that authentication state has changed.
+      window.dispatchEvent(new Event("authChange"));
+
       setSuccess("Welcome back! Redirecting...");
 
       timerRef.current = setTimeout(() => {
@@ -127,11 +130,13 @@ export default function Login() {
 
   return (
     <main className="min-h-screen bg-[#F4EDE3] px-4 py-10 sm:px-8">
-
       <div className="mx-auto max-w-[1200px]">
 
         <div className="flex items-center justify-between border-b border-[#DFD0BF] pb-6">
-          <Link to="/" className="font-serif text-2xl tracking-wide text-[#38271E] sm:text-3xl">
+          <Link
+            to="/"
+            className="font-serif text-2xl tracking-wide text-[#38271E] sm:text-3xl"
+          >
             ShopSphere.
           </Link>
 
