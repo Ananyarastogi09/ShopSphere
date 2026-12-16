@@ -27,7 +27,6 @@ export default function ProductCard({ product }) {
     if (!success) return;
 
     setAdded(true);
-
     clearTimeout(timerRef.current);
 
     timerRef.current = setTimeout(() => {
@@ -36,58 +35,70 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/40 hover:shadow-[0_10px_40px_-10px_rgba(34,211,238,0.35)]">
+    <article className="group flex h-full flex-col overflow-hidden border border-[#E5D9CC] bg-[#FFFCF8] transition duration-300 hover:-translate-y-1 hover:border-[#C9AD91] hover:shadow-[0_14px_35px_rgba(74,48,30,0.10)]">
+
       <Link
         to={`/products/${id}`}
-        className="relative block aspect-square overflow-hidden bg-slate-800/60"
+        className="relative block aspect-[4/5] overflow-hidden bg-[#E9DCCB]"
       >
         {image ? (
           <img
             src={image}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-slate-600">
+          <div className="flex h-full w-full items-center justify-center text-[#A58265]">
             <ImageOff className="h-10 w-10" />
           </div>
         )}
 
         {outOfStock && (
-          <span className="absolute left-3 top-3 rounded-full bg-red-500/90 px-3 py-1 text-xs font-semibold text-white">
+          <span className="absolute left-3 top-3 bg-[#38271E]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-white">
             Out of stock
+          </span>
+        )}
+
+        {!outOfStock && (
+          <span className="absolute bottom-3 left-3 bg-[#FFFCF8]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#65452F] opacity-0 transition duration-300 group-hover:opacity-100">
+            View details
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+
         {product.category && (
-          <span className="mb-1 text-xs font-medium uppercase tracking-wider text-cyan-400">
+          <span className="mb-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#A58265]">
             {product.category}
           </span>
         )}
 
         <Link
           to={`/products/${id}`}
-          className="line-clamp-2 font-semibold text-white hover:text-cyan-300"
+          className="line-clamp-2 font-serif text-lg leading-snug text-[#38271E] transition hover:text-[#A58265]"
         >
           {product.name}
         </Link>
 
         {product.brand && (
-          <p className="mt-1 text-sm text-slate-400">{product.brand}</p>
+          <p className="mt-1.5 text-xs tracking-wide text-[#927B65]">
+            {product.brand}
+          </p>
         )}
 
         {Number(product.ratings) > 0 && (
-          <div className="mt-2 flex items-center gap-1 text-sm text-amber-400">
-            <Star className="h-4 w-4 fill-current" />
-            <span>{Number(product.ratings).toFixed(1)}</span>
+          <div className="mt-3 flex items-center gap-1.5 text-xs text-[#A58265]">
+            <Star className="h-3.5 w-3.5 fill-current" />
+            <span className="font-medium text-[#65452F]">
+              {Number(product.ratings).toFixed(1)}
+            </span>
           </div>
         )}
 
-        <div className="mt-auto flex items-center justify-between pt-4">
-          <span className="text-lg font-bold text-white">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#EDE4DA] pt-4 mt-4">
+          <span className="font-serif text-lg font-semibold text-[#65452F]">
             {formatPrice(product.price)}
           </span>
 
@@ -96,13 +107,17 @@ export default function ProductCard({ product }) {
             onClick={handleAdd}
             disabled={outOfStock}
             aria-label={`Add ${product.name} to cart`}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-3 py-2 text-sm font-semibold text-white transition hover:from-cyan-400 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
+            className={`inline-flex items-center gap-2 px-3 py-2.5 text-[9px] font-semibold uppercase tracking-[0.12em] transition ${
+              added
+                ? "bg-[#E9DCCB] text-[#65452F]"
+                : "bg-[#65452F] text-white hover:bg-[#38271E]"
+            } disabled:cursor-not-allowed disabled:bg-[#D9C3AC] disabled:text-[#806B59]`}
           >
-            <ShoppingCart className="h-4 w-4" />
+            <ShoppingCart className="h-3.5 w-3.5" />
             {added ? "Added" : "Add"}
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

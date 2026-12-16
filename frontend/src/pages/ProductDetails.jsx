@@ -83,27 +83,29 @@ export default function ProductDetails() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center gap-3 bg-slate-950 text-slate-400">
-        <Loader2 className="h-6 w-6 animate-spin text-cyan-400" />
-        Loading product…
+      <div className="flex min-h-screen items-center justify-center gap-3 bg-[#F4EDE3] text-[#806B59]">
+        <Loader2 className="h-6 w-6 animate-spin text-[#A58265]" />
+        <span className="text-sm">Loading product...</span>
       </div>
     );
   }
 
   if (error || !product) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
+      <div className="flex min-h-screen items-center justify-center bg-[#F4EDE3] px-4">
         <div
           role="alert"
-          className="max-w-md rounded-2xl border border-red-500/30 bg-red-500/10 p-8 text-center"
+          className="max-w-md border border-[#E5D9CC] bg-[#FFFCF8] p-8 text-center"
         >
-          <AlertCircle className="mx-auto h-10 w-10 text-red-400" />
-          <p className="mt-3 text-red-300">
+          <AlertCircle className="mx-auto h-10 w-10 text-red-500" />
+
+          <p className="mt-4 text-sm text-[#806B59]">
             {error || "Product not found."}
           </p>
+
           <Link
             to="/products"
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-2.5 text-sm font-semibold text-white"
+            className="mt-6 inline-flex items-center gap-2 bg-[#65452F] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#38271E]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to products
@@ -149,19 +151,27 @@ export default function ProductDetails() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <Link
-          to="/products"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-cyan-300"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to products
-        </Link>
+    <main className="min-h-screen bg-[#F4EDE3] text-[#38271E]">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12">
 
-        <div className="mt-6 grid gap-10 lg:grid-cols-2">
-          <div>
-            <div className="flex aspect-square items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60">
+        <div className="mb-8 flex items-center justify-between border-b border-[#DFD0BF] pb-5">
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#76543E] transition hover:text-[#A58265]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to collection
+          </Link>
+
+          <span className="hidden text-[10px] uppercase tracking-[0.2em] text-[#A58265] sm:block">
+            ShopSphere / Product details
+          </span>
+        </div>
+
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+
+          <section>
+            <div className="flex aspect-square items-center justify-center overflow-hidden border border-[#E5D9CC] bg-[#FFFCF8]">
               {images[activeImage] ? (
                 <img
                   src={images[activeImage]}
@@ -169,7 +179,7 @@ export default function ProductDetails() {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <ImageOff className="h-16 w-16 text-slate-600" />
+                <ImageOff className="h-16 w-16 text-[#BCA58F]" />
               )}
             </div>
 
@@ -181,10 +191,11 @@ export default function ProductDetails() {
                     type="button"
                     onClick={() => setActiveImage(i)}
                     aria-label={`View image ${i + 1}`}
-                    className={`aspect-square overflow-hidden rounded-xl border-2 transition ${
+                    aria-pressed={i === activeImage}
+                    className={`aspect-square overflow-hidden border-2 transition ${
                       i === activeImage
-                        ? "border-cyan-400"
-                        : "border-white/10 hover:border-white/30"
+                        ? "border-[#76543E]"
+                        : "border-[#E5D9CC] hover:border-[#A58265]"
                     }`}
                   >
                     <img
@@ -196,77 +207,93 @@ export default function ProductDetails() {
                 ))}
               </div>
             )}
-          </div>
+          </section>
 
-          <div>
+          <section className="lg:sticky lg:top-8">
             {product.category && (
-              <span className="text-sm font-medium uppercase tracking-wider text-cyan-400">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A58265]">
                 {product.category}
-              </span>
+              </p>
             )}
 
-            <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            <h1 className="mt-4 font-serif text-4xl leading-tight text-[#38271E] sm:text-5xl">
               {product.name}
             </h1>
 
             {product.brand && (
-              <p className="mt-2 text-slate-400">
-                by <span className="text-slate-200">{product.brand}</span>
+              <p className="mt-3 text-sm text-[#806B59]">
+                By <span className="font-medium text-[#65452F]">{product.brand}</span>
               </p>
             )}
 
             {Number(product.ratings) > 0 && (
-              <div className="mt-3 flex items-center gap-1.5 text-amber-400">
-                <Star className="h-5 w-5 fill-current" />
-                <span className="font-medium">
+              <div className="mt-5 flex items-center gap-2 text-[#A58265]">
+                <Star className="h-4 w-4 fill-current" />
+                <span className="text-sm font-semibold text-[#65452F]">
                   {Number(product.ratings).toFixed(1)}
+                </span>
+                <span className="text-xs text-[#A18A74]">
+                  Customer rating
                 </span>
               </div>
             )}
 
-            <p className="mt-6 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-4xl font-extrabold text-transparent">
-              {formatPrice(product.price)}
-            </p>
+            <div className="mt-7 border-y border-[#DFD0BF] py-6">
+              <p className="font-serif text-4xl text-[#65452F]">
+                {formatPrice(product.price)}
+              </p>
 
-            <div className="mt-4">
-              {inStock ? (
-                <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-sm text-emerald-400">
-                  <CheckCircle2 className="h-4 w-4" />
-                  {hasStockInfo
-                    ? stock <= 5
-                      ? `Only ${stock} left in stock`
-                      : `In stock (${stock} available)`
-                    : "In stock"}
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-2 rounded-full bg-red-500/10 px-3 py-1 text-sm text-red-400">
-                  <XCircle className="h-4 w-4" />
-                  Out of stock
-                </span>
-              )}
+              <div className="mt-5">
+                {inStock ? (
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#54734F]">
+                    <CheckCircle2 className="h-4 w-4" />
+                    {hasStockInfo
+                      ? stock <= 5
+                        ? `Only ${stock} left in stock`
+                        : `In stock (${stock} available)`
+                      : "In stock"}
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-red-600">
+                    <XCircle className="h-4 w-4" />
+                    Out of stock
+                  </span>
+                )}
+              </div>
             </div>
 
             {product.description && (
-              <p className="mt-6 whitespace-pre-line leading-relaxed text-slate-400">
-                {product.description}
-              </p>
+              <div className="mt-7">
+                <h2 className="font-serif text-xl text-[#38271E]">
+                  Product description
+                </h2>
+
+                <p className="mt-3 whitespace-pre-line text-sm leading-7 text-[#806B59]">
+                  {product.description}
+                </p>
+              </div>
             )}
 
-            <div className="mt-8 border-t border-white/10 pt-8">
-              <div className="flex flex-wrap items-center gap-4">
-                <div className="inline-flex items-center rounded-xl border border-white/10 bg-slate-900/70">
+            <div className="mt-9 border-t border-[#DFD0BF] pt-8">
+              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A58265]">
+                Quantity
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3">
+
+                <div className="inline-flex items-center border border-[#D9C3AC] bg-[#FFFCF8]">
                   <button
                     type="button"
                     onClick={() => changeQty(-1)}
                     disabled={!inStock || quantity <= 1}
                     aria-label="Decrease quantity"
-                    className="p-3 text-white transition hover:text-cyan-300 disabled:opacity-40"
+                    className="p-3 text-[#65452F] transition hover:bg-[#E9DCCB] disabled:opacity-40"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
 
                   <span
-                    className="w-12 text-center font-semibold text-white"
+                    className="w-12 text-center text-sm font-semibold text-[#38271E]"
                     aria-live="polite"
                   >
                     {quantity}
@@ -277,7 +304,7 @@ export default function ProductDetails() {
                     onClick={() => changeQty(1)}
                     disabled={!inStock || quantity >= maxQty}
                     aria-label="Increase quantity"
-                    className="p-3 text-white transition hover:text-cyan-300 disabled:opacity-40"
+                    className="p-3 text-[#65452F] transition hover:bg-[#E9DCCB] disabled:opacity-40"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -287,37 +314,43 @@ export default function ProductDetails() {
                   type="button"
                   onClick={handleAdd}
                   disabled={!inStock}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-3.5 font-semibold text-white transition hover:from-cyan-400 hover:to-blue-500 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
+                  className="inline-flex flex-1 items-center justify-center gap-2 bg-[#65452F] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#38271E] disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
                 >
-                  <ShoppingCart className="h-5 w-5" />
-                  {added ? "Added to cart" : "Add to Cart"}
+                  <ShoppingCart className="h-4 w-4" />
+                  {added ? "Added to cart" : "Add to cart"}
                 </button>
 
                 <button
                   type="button"
                   onClick={handleBuyNow}
                   disabled={!inStock}
-                  className="inline-flex flex-1 items-center justify-center rounded-xl border border-white/15 px-8 py-3.5 font-semibold text-white transition hover:border-cyan-400/50 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
+                  className="inline-flex flex-1 items-center justify-center border border-[#65452F] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#65452F] transition hover:bg-[#E9DCCB] disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
                 >
                   Buy now
                 </button>
               </div>
 
               {added && (
-                <p className="mt-4 text-sm text-emerald-400" role="status">
-                  Item added.{" "}
+                <p className="mt-5 text-sm text-[#54734F]" role="status">
+                  Item added successfully.{" "}
                   <Link
                     to="/cart"
-                    className="underline hover:text-emerald-300"
+                    className="font-semibold underline underline-offset-4"
                   >
                     View cart
                   </Link>
                 </p>
               )}
             </div>
-          </div>
+
+            <div className="mt-9 border-t border-[#DFD0BF] pt-6">
+              <p className="text-center text-[10px] uppercase tracking-[0.18em] text-[#A58265]">
+                Thoughtfully selected. Made for everyday living.
+              </p>
+            </div>
+          </section>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

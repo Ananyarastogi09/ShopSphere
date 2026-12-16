@@ -22,6 +22,7 @@ import {
 } from "../utils/helpers";
 
 const LIMIT = 12;
+
 const BASE_CATEGORIES = [
   "Electronics",
   "Audio",
@@ -235,32 +236,45 @@ export default function Products() {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-white/10 bg-slate-900/70 px-4 py-2.5 text-white placeholder-slate-500 outline-none transition focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20";
+    "w-full rounded-none border border-[#E5D9CC] bg-[#FBF8F3] px-4 py-3 text-sm text-[#38271E] placeholder-[#B4A08C] outline-none transition focus:border-[#76543E] focus:ring-2 focus:ring-[#76543E]/10";
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <header>
-          <h1 className="text-3xl font-bold text-white sm:text-4xl">
-            All products
-          </h1>
+    <main className="min-h-screen bg-[#F4EDE3] text-[#38271E]">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12">
 
-          <p className="mt-2 text-slate-400">
-            {pagination.total != null
-              ? `${pagination.total} products found`
-              : "Explore our full catalogue."}
+        <header className="border-b border-[#DFD0BF] pb-8">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A58265]">
+            The ShopSphere Collection
           </p>
+
+          <div className="mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <h1 className="font-serif text-4xl tracking-tight text-[#38271E] sm:text-5xl">
+                Discover our collection.
+              </h1>
+
+              <p className="mt-3 text-sm text-[#806B59]">
+                {pagination.total != null
+                  ? `${pagination.total} carefully selected products`
+                  : "Explore our full catalogue."}
+              </p>
+            </div>
+
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#A58265]">
+              Find something special
+            </span>
+          </div>
         </header>
 
         <div className="mt-8 flex gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#A58265]" />
 
             <input
               type="search"
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Search products…"
+              placeholder="Search our collection..."
               aria-label="Search products"
               className={`${inputCls} pl-11`}
             />
@@ -269,7 +283,7 @@ export default function Products() {
           <button
             type="button"
             onClick={() => setShowFilters((s) => !s)}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 text-sm font-medium text-white transition hover:border-cyan-400/50 lg:hidden"
+            className="inline-flex items-center gap-2 border border-[#D9C3AC] px-4 text-xs font-semibold uppercase tracking-wider text-[#65452F] transition hover:bg-[#E9DCCB] lg:hidden"
           >
             {showFilters ? (
               <X className="h-4 w-4" />
@@ -281,12 +295,18 @@ export default function Products() {
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[260px_1fr]">
+
           <aside className={`${showFilters ? "block" : "hidden"} lg:block`}>
-            <div className="space-y-6 rounded-2xl border border-white/10 bg-slate-900/60 p-5 lg:sticky lg:top-6">
+            <div className="space-y-7 border border-[#E5D9CC] bg-[#FFFCF8] p-5 lg:sticky lg:top-6">
+
               <div>
+                <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A58265]">
+                  Refine your search
+                </p>
+
                 <label
                   htmlFor="category"
-                  className="mb-2 block text-sm font-semibold text-white"
+                  className="mb-3 block font-serif text-xl text-[#38271E]"
                 >
                   Category
                 </label>
@@ -312,110 +332,116 @@ export default function Products() {
                 </select>
               </div>
 
-              <form onSubmit={applyPrice}>
-                <p className="mb-2 text-sm font-semibold text-white">
-                  Price range
-                </p>
-
-                <div className="flex items-center gap-2">
-                  <input
-                    type="number"
-                    min="0"
-                    step="any"
-                    inputMode="decimal"
-                    value={minPrice}
-                    onChange={(e) => setMinPrice(e.target.value)}
-                    placeholder="Min"
-                    aria-label="Minimum price"
-                    className={inputCls}
-                  />
-
-                  <span className="text-slate-500">–</span>
-
-                  <input
-                    type="number"
-                    min="0"
-                    step="any"
-                    inputMode="decimal"
-                    value={maxPrice}
-                    onChange={(e) => setMaxPrice(e.target.value)}
-                    placeholder="Max"
-                    aria-label="Maximum price"
-                    className={inputCls}
-                  />
-                </div>
-
-                {priceError && (
-                  <p className="mt-2 text-xs text-red-400">
-                    {priceError}
+              <div className="border-t border-[#E9DED2] pt-6">
+                <form onSubmit={applyPrice}>
+                  <p className="mb-4 font-serif text-xl text-[#38271E]">
+                    Price range
                   </p>
-                )}
 
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputMode="decimal"
+                      value={minPrice}
+                      onChange={(e) => setMinPrice(e.target.value)}
+                      placeholder="Min"
+                      aria-label="Minimum price"
+                      className={inputCls}
+                    />
+
+                    <span className="text-[#A58265]">–</span>
+
+                    <input
+                      type="number"
+                      min="0"
+                      step="any"
+                      inputMode="decimal"
+                      value={maxPrice}
+                      onChange={(e) => setMaxPrice(e.target.value)}
+                      placeholder="Max"
+                      aria-label="Maximum price"
+                      className={inputCls}
+                    />
+                  </div>
+
+                  {priceError && (
+                    <p className="mt-2 text-xs text-red-600">
+                      {priceError}
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="mt-4 w-full bg-[#65452F] py-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#38271E]"
+                  >
+                    Apply price
+                  </button>
+                </form>
+              </div>
+
+              <div className="border-t border-[#E9DED2] pt-6">
                 <button
-                  type="submit"
-                  className="mt-3 w-full rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 py-2.5 text-sm font-semibold text-white transition hover:from-cyan-400 hover:to-blue-500"
+                  type="button"
+                  onClick={clearAll}
+                  disabled={
+                    !hasFilters &&
+                    !searchText &&
+                    !minPrice &&
+                    !maxPrice
+                  }
+                  className="inline-flex w-full items-center justify-center gap-2 border border-[#D9C3AC] py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#76543E] transition hover:bg-[#E9DCCB] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  Apply price
+                  <RotateCcw className="h-4 w-4" />
+                  Reset filters
                 </button>
-              </form>
+              </div>
 
-              <button
-                type="button"
-                onClick={clearAll}
-                disabled={
-                  !hasFilters &&
-                  !searchText &&
-                  !minPrice &&
-                  !maxPrice
-                }
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 py-2.5 text-sm text-slate-300 transition hover:border-cyan-400/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <RotateCcw className="h-4 w-4" />
-                Reset filters
-              </button>
             </div>
           </aside>
 
           <section>
+
             {loading ? (
-              <div className="flex items-center justify-center gap-3 py-24 text-slate-400">
-                <Loader2 className="h-6 w-6 animate-spin text-cyan-400" />
-                Loading products…
+              <div className="flex items-center justify-center gap-3 py-32 text-[#806B59]">
+                <Loader2 className="h-6 w-6 animate-spin text-[#A58265]" />
+                <span className="text-sm">Discovering products...</span>
               </div>
             ) : error ? (
               <div
                 role="alert"
-                className="rounded-2xl border border-red-500/30 bg-red-500/10 p-8 text-center"
+                className="border border-red-200 bg-[#FFFCF8] p-10 text-center"
               >
-                <AlertCircle className="mx-auto h-8 w-8 text-red-400" />
+                <AlertCircle className="mx-auto h-8 w-8 text-red-500" />
 
-                <p className="mt-3 text-red-300">{error}</p>
+                <p className="mt-4 text-sm text-red-700">{error}</p>
 
                 <button
                   type="button"
                   onClick={() => setReloadKey((k) => k + 1)}
-                  className="mt-4 rounded-xl border border-red-400/40 px-5 py-2 text-sm text-red-200 transition hover:bg-red-500/10"
+                  className="mt-5 border border-[#D9C3AC] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#65452F] transition hover:bg-[#E9DCCB]"
                 >
                   Try again
                 </button>
               </div>
             ) : products.length === 0 ? (
-              <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-12 text-center">
-                <PackageSearch className="mx-auto h-12 w-12 text-slate-600" />
+              <div className="border border-[#E5D9CC] bg-[#FFFCF8] px-6 py-16 text-center">
+                <PackageSearch className="mx-auto h-12 w-12 text-[#BCA58F]" />
 
-                <h2 className="mt-4 text-xl font-semibold text-white">
-                  No products found
+                <h2 className="mt-5 font-serif text-2xl text-[#38271E]">
+                  Nothing found just yet.
                 </h2>
 
-                <p className="mt-2 text-slate-400">
-                  Try adjusting your search or filters.
+                <p className="mt-3 text-sm text-[#806B59]">
+                  Try adjusting your search or exploring another category.
                 </p>
 
                 {hasFilters && (
                   <button
                     type="button"
                     onClick={clearAll}
-                    className="mt-5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-2.5 text-sm font-semibold text-white"
+                    className="mt-6 bg-[#65452F] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#38271E]"
                   >
                     Clear filters
                   </button>
@@ -423,6 +449,22 @@ export default function Products() {
               </div>
             ) : (
               <>
+                <div className="mb-6 flex items-center justify-between border-b border-[#DFD0BF] pb-4">
+                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#806B59]">
+                    Showing {products.length} products
+                  </p>
+
+                  {hasFilters && (
+                    <button
+                      type="button"
+                      onClick={clearAll}
+                      className="text-[10px] font-semibold uppercase tracking-wider text-[#76543E] underline underline-offset-4"
+                    >
+                      Clear all
+                    </button>
+                  )}
+                </div>
+
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
                   {products.map((product) => (
                     <ProductCard
@@ -435,21 +477,21 @@ export default function Products() {
                 {totalPages > 1 && (
                   <nav
                     aria-label="Pagination"
-                    className="mt-10 flex items-center justify-center gap-4"
+                    className="mt-12 flex items-center justify-center gap-5 border-t border-[#DFD0BF] pt-8"
                   >
                     <button
                       type="button"
                       onClick={() => goToPage(applied.page - 1)}
                       disabled={applied.page <= 1}
-                      className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-4 py-2 text-sm text-white transition hover:border-cyan-400/50 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center gap-2 border border-[#D9C3AC] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#65452F] transition hover:bg-[#E9DCCB] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <ChevronLeft className="h-4 w-4" />
                       Prev
                     </button>
 
-                    <span className="text-sm text-slate-400">
+                    <span className="text-xs text-[#806B59]">
                       Page{" "}
-                      <span className="font-semibold text-white">
+                      <span className="font-semibold text-[#38271E]">
                         {applied.page}
                       </span>
                       {pagination.totalPages
@@ -465,7 +507,7 @@ export default function Products() {
                           ? applied.page >= pagination.totalPages
                           : products.length < LIMIT
                       }
-                      className="inline-flex items-center gap-1 rounded-xl border border-white/10 px-4 py-2 text-sm text-white transition hover:border-cyan-400/50 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex items-center gap-2 border border-[#D9C3AC] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-[#65452F] transition hover:bg-[#E9DCCB] disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Next
                       <ChevronRight className="h-4 w-4" />
@@ -474,9 +516,10 @@ export default function Products() {
                 )}
               </>
             )}
+
           </section>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

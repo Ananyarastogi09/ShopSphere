@@ -34,191 +34,242 @@ export default function Cart() {
 
   if (items.length === 0) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
-        <div className="max-w-md rounded-3xl border border-white/10 bg-slate-900/60 p-10 text-center">
-          <ShoppingCart className="mx-auto h-14 w-14 text-slate-600" />
-          <h1 className="mt-5 text-2xl font-bold text-white">
-            Your cart is empty
-          </h1>
-          <p className="mt-2 text-slate-400">
-            Looks like you haven't added anything yet.
+      <main className="flex min-h-screen items-center justify-center bg-[#F4EDE3] px-4 py-12">
+        <div className="w-full max-w-md border border-[#E5D9CC] bg-[#FFFCF8] p-10 text-center shadow-[0_12px_40px_rgba(74,48,30,0.05)]">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E9DCCB]">
+            <ShoppingCart className="h-7 w-7 text-[#76543E]" />
+          </div>
+
+          <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A58265]">
+            Your shopping bag
           </p>
+
+          <h1 className="mt-3 font-serif text-3xl text-[#38271E]">
+            Your cart is empty.
+          </h1>
+
+          <p className="mt-3 text-sm leading-6 text-[#806B59]">
+            Looks like you haven't found your next favourite thing yet.
+          </p>
+
           <Link
             to="/products"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-8 py-3 font-semibold text-white transition hover:from-cyan-400 hover:to-blue-500"
+            className="mt-8 inline-flex items-center justify-center gap-3 bg-[#65452F] px-8 py-4 text-[10px] font-semibold uppercase tracking-[0.17em] text-white transition hover:bg-[#38271E]"
           >
-            Start shopping <ArrowRight className="h-4 w-4" />
+            Start shopping
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between">
+    <main className="min-h-screen bg-[#F4EDE3] text-[#38271E]">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12">
+
+        <header className="flex flex-col justify-between gap-5 border-b border-[#DFD0BF] pb-8 sm:flex-row sm:items-end">
           <div>
-            <h1 className="text-3xl font-bold text-white sm:text-4xl">
-              Shopping cart
+            <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A58265]">
+              Your selection
+            </p>
+
+            <h1 className="mt-3 font-serif text-4xl text-[#38271E] sm:text-5xl">
+              Shopping bag.
             </h1>
-            <p className="mt-2 text-slate-400">
-              {count} {count === 1 ? "item" : "items"}
+
+            <p className="mt-3 text-sm text-[#806B59]">
+              {count} {count === 1 ? "item" : "items"} in your bag
             </p>
           </div>
 
           <button
             type="button"
             onClick={clearCart}
-            className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-red-400"
+            className="inline-flex items-center gap-2 self-start text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A58265] transition hover:text-red-700 sm:self-auto"
           >
-            <Trash2 className="h-4 w-4" /> Clear cart
+            <Trash2 className="h-4 w-4" />
+            Clear cart
           </button>
-        </div>
+        </header>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
-          <ul className="space-y-4">
-            {items.map((item) => (
-              <li
-                key={item.id}
-                className="flex gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-4 transition hover:border-cyan-400/30 sm:gap-6 sm:p-5"
-              >
-                <Link
-                  to={`/products/${item.id}`}
-                  className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-800/60 sm:h-28 sm:w-28"
+        <div className="mt-9 grid items-start gap-8 lg:grid-cols-[1fr_380px]">
+
+          <section>
+            <div className="mb-4 hidden grid-cols-[1fr_auto] border-b border-[#DFD0BF] pb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A58265] sm:grid">
+              <span>Product details</span>
+              <span>Subtotal</span>
+            </div>
+
+            <ul className="space-y-4">
+              {items.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex gap-4 border border-[#E5D9CC] bg-[#FFFCF8] p-4 transition hover:border-[#D9C3AC] sm:gap-6 sm:p-5"
                 >
-                  {item.image ? (
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <ImageOff className="h-8 w-8 text-slate-600" />
-                  )}
-                </Link>
+                  <Link
+                    to={`/products/${item.id}`}
+                    className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden bg-[#F0E7DC] sm:h-32 sm:w-32"
+                  >
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                      />
+                    ) : (
+                      <ImageOff className="h-8 w-8 text-[#BCA58F]" />
+                    )}
+                  </Link>
 
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <Link
-                        to={`/products/${item.id}`}
-                        className="line-clamp-2 font-semibold text-white hover:text-cyan-300"
-                      >
-                        {item.name}
-                      </Link>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <Link
+                          to={`/products/${item.id}`}
+                          className="line-clamp-2 font-serif text-lg text-[#38271E] transition hover:text-[#A58265] sm:text-xl"
+                        >
+                          {item.name}
+                        </Link>
 
-                      {item.brand && (
-                        <p className="mt-0.5 text-sm text-slate-400">
-                          {item.brand}
+                        {item.brand && (
+                          <p className="mt-1 text-xs uppercase tracking-wider text-[#A58265]">
+                            {item.brand}
+                          </p>
+                        )}
+
+                        <p className="mt-2 text-xs text-[#806B59]">
+                          {formatPrice(item.price)} each
                         </p>
-                      )}
+                      </div>
 
-                      <p className="mt-1 text-sm text-slate-400">
-                        {formatPrice(item.price)} each
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => removeFromCart(item.id)}
-                      aria-label={`Remove ${item.name} from cart`}
-                      className="rounded-lg p-2 text-slate-500 transition hover:bg-red-500/10 hover:text-red-400"
-                    >
-                      <Trash2 className="h-5 w-5" />
-                    </button>
-                  </div>
-
-                  <div className="mt-auto flex items-center justify-between pt-4">
-                    <div className="inline-flex items-center rounded-xl border border-white/10 bg-slate-900/70">
                       <button
                         type="button"
-                        onClick={() =>
-                          setCartQuantity(item.id, item.quantity - 1)
-                        }
-                        disabled={item.quantity <= 1}
-                        aria-label="Decrease quantity"
-                        className="p-2 text-white transition hover:text-cyan-300 disabled:opacity-40"
+                        onClick={() => removeFromCart(item.id)}
+                        aria-label={`Remove ${item.name} from cart`}
+                        className="shrink-0 p-2 text-[#A58265] transition hover:bg-red-50 hover:text-red-600"
                       >
-                        <Minus className="h-4 w-4" />
+                        <Trash2 className="h-4 w-4" />
                       </button>
+                    </div>
 
-                      <span className="w-10 text-center text-sm font-semibold text-white">
-                        {item.quantity}
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                      <div className="inline-flex items-center border border-[#D9C3AC] bg-[#FBF8F3]">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCartQuantity(item.id, item.quantity - 1)
+                          }
+                          disabled={item.quantity <= 1}
+                          aria-label="Decrease quantity"
+                          className="p-2.5 text-[#65452F] transition hover:bg-[#E9DCCB] disabled:opacity-40"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+
+                        <span className="w-9 text-center text-xs font-semibold text-[#38271E]">
+                          {item.quantity}
+                        </span>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCartQuantity(item.id, item.quantity + 1)
+                          }
+                          disabled={
+                            item.stock != null &&
+                            item.quantity >= item.stock
+                          }
+                          aria-label="Increase quantity"
+                          className="p-2.5 text-[#65452F] transition hover:bg-[#E9DCCB] disabled:opacity-40"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
+                      <span className="font-serif text-lg text-[#65452F] sm:text-xl">
+                        {formatPrice(item.price * item.quantity)}
                       </span>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setCartQuantity(item.id, item.quantity + 1)
-                        }
-                        disabled={
-                          item.stock != null &&
-                          item.quantity >= item.stock
-                        }
-                        aria-label="Increase quantity"
-                        className="p-2 text-white transition hover:text-cyan-300 disabled:opacity-40"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </button>
                     </div>
-
-                    <span className="text-lg font-bold text-white">
-                      {formatPrice(item.price * item.quantity)}
-                    </span>
                   </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+
+            <Link
+              to="/products"
+              className="mt-7 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#76543E] transition hover:text-[#A58265]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Continue shopping
+            </Link>
+          </section>
 
           <aside>
-            <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-6 lg:sticky lg:top-6">
-              <h2 className="text-lg font-semibold text-white">
+            <div className="border border-[#E5D9CC] bg-[#FFFCF8] p-6 shadow-[0_12px_40px_rgba(74,48,30,0.04)] lg:sticky lg:top-6 sm:p-7">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A58265]">
+                Summary
+              </p>
+
+              <h2 className="mt-3 font-serif text-2xl text-[#38271E]">
                 Order summary
               </h2>
 
-              <dl className="mt-5 space-y-3 text-sm">
-                <div className="flex justify-between">
-                  <dt className="text-slate-400">
+              <dl className="mt-7 space-y-5 text-sm">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-[#806B59]">
                     Subtotal ({count} {count === 1 ? "item" : "items"})
                   </dt>
-                  <dd className="text-white">{formatPrice(subtotal)}</dd>
+
+                  <dd className="font-medium text-[#38271E]">
+                    {formatPrice(subtotal)}
+                  </dd>
                 </div>
 
-                <div className="flex justify-between">
-                  <dt className="text-slate-400">Shipping</dt>
-                  <dd className="text-slate-400">
+                <div className="flex justify-between gap-3">
+                  <dt className="text-[#806B59]">Shipping</dt>
+
+                  <dd className="text-right text-xs text-[#A58265]">
                     Calculated at checkout
                   </dd>
                 </div>
 
-                <div className="flex justify-between border-t border-white/10 pt-4 text-base">
-                  <dt className="font-semibold text-white">Total</dt>
-                  <dd className="font-bold text-cyan-300">
-                    {formatPrice(subtotal)}
-                  </dd>
+                <div className="border-t border-[#E9DED2] pt-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="font-semibold text-[#38271E]">
+                      Total
+                    </dt>
+
+                    <dd className="font-serif text-2xl text-[#65452F]">
+                      {formatPrice(subtotal)}
+                    </dd>
+                  </div>
                 </div>
               </dl>
 
               <button
                 type="button"
                 onClick={handleCheckout}
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3.5 font-semibold text-white transition hover:from-cyan-400 hover:to-blue-500"
+                className="mt-8 flex w-full items-center justify-center gap-3 bg-[#65452F] py-4 text-[10px] font-semibold uppercase tracking-[0.17em] text-white transition hover:bg-[#38271E]"
               >
-                Proceed to Checkout <ArrowRight className="h-5 w-5" />
+                Proceed to checkout
+                <ArrowRight className="h-4 w-4" />
               </button>
 
-              <Link
-                to="/products"
-                className="mt-4 flex items-center justify-center gap-2 text-sm text-slate-400 transition hover:text-cyan-300"
-              >
-                <ArrowLeft className="h-4 w-4" /> Continue shopping
-              </Link>
+              <p className="mt-4 text-center text-[10px] leading-5 text-[#A18A74]">
+                Shipping charges will be calculated during checkout.
+              </p>
+
+              <div className="mt-6 border-t border-[#E9DED2] pt-5">
+                <p className="text-center text-[10px] uppercase tracking-[0.16em] text-[#A58265]">
+                  Thank you for shopping with us.
+                </p>
+              </div>
             </div>
           </aside>
+
         </div>
       </div>
-    </div>
+    </main>
   );
 }
