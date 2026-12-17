@@ -9,6 +9,9 @@ export default function Navbar() {
   const [isLoggedIn, setIsLoggedIn] = useState(
     () => Boolean(localStorage.getItem("accessToken"))
   );
+  const [userRole, setUserRole] = useState(
+    () => JSON.parse(localStorage.getItem("user") || "{}")?.role || "user"
+  );
 
   const { count } = useCart();
   const navigate = useNavigate();
@@ -16,6 +19,13 @@ export default function Navbar() {
   useEffect(() => {
     const syncAuth = () => {
       setIsLoggedIn(Boolean(localStorage.getItem("accessToken")));
+
+      try {
+        const user = JSON.parse(localStorage.getItem("user") || "{}");
+        setUserRole(user?.role || "user");
+      } catch {
+        setUserRole("user");
+      }
     };
 
     window.addEventListener("authChange", syncAuth);
@@ -50,7 +60,6 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#E5D9CC] bg-[#FFFCF8]/95 backdrop-blur-md">
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
-
         <Link
           to="/"
           onClick={closeMenu}
@@ -82,9 +91,15 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59]">
-                Welcome
-              </span>
+              {userRole === "admin" ? (
+                <Link to="/admin/orders" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]">
+                  Admin Orders
+                </Link>
+              ) : (
+                <Link to="/my-orders" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]">
+                  My Orders
+                </Link>
+              )}
 
               <button
                 onClick={handleLogout}
@@ -164,9 +179,15 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A58265]">
-                  Welcome
-                </span>
+                {userRole === "admin" ? (
+                  <NavLink to="/admin/orders" onClick={closeMenu} className={navLinkClass}>
+                    Admin Orders
+                  </NavLink>
+                ) : (
+                  <NavLink to="/my-orders" onClick={closeMenu} className={navLinkClass}>
+                    My Orders
+                  </NavLink>
+                )}
 
                 <button
                   onClick={handleLogout}
