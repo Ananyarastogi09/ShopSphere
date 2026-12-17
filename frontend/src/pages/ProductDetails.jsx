@@ -46,11 +46,25 @@ export default function ProductDetails() {
 
     (async () => {
       try {
-        const res = await api.get(`/products/${id}`, {
-          signal: controller.signal,
-        });
+        let p;
 
-        const p = extractProduct(res.data);
+        if (String(id).startsWith("external-")) {
+          const res = await api.get("/products/external", {
+            signal: controller.signal,
+          });
+
+          const products = res.data?.products || [];
+
+          p = products.find(
+            (item) => String(item._id) === String(id)
+          );
+        } else {
+          const res = await api.get(`/products/${id}`, {
+            signal: controller.signal,
+          });
+
+          p = extractProduct(res.data);
+        }
 
         if (!p || typeof p !== "object" || !p.name) {
           throw new Error("Product not found.");
@@ -115,17 +129,31 @@ export default function ProductDetails() {
     );
   }
 
+  const isDemo = product.source === "external";
   const images = getProductImages(product);
   const stock = Number(product.stock);
   const hasStockInfo = Number.isFinite(stock);
-  const inStock = !hasStockInfo || stock > 0;
+  const inStock = isDemo ? false : !hasStockInfo || stock > 0;
   const maxQty = hasStockInfo ? Math.max(stock, 1) : 99;
+
+  const rating = Number(
+    product.rating?.rate ?? product.ratings ?? 0
+  );
+
+  const price = isDemo
+    ? new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(product.price)
+    : formatPrice(product.price);
 
   const changeQty = (delta) => {
     setQuantity((q) => Math.min(Math.max(1, q + delta), maxQty));
   };
 
   const handleAdd = () => {
+    if (isDemo) return;
+
     const success = addToCart(product, quantity);
 
     if (!success) return;
@@ -143,6 +171,8 @@ export default function ProductDetails() {
   };
 
   const handleBuyNow = () => {
+    if (isDemo) return;
+
     const success = addToCart(product, quantity);
 
     if (!success) return;
@@ -222,29 +252,39 @@ export default function ProductDetails() {
 
             {product.brand && (
               <p className="mt-3 text-sm text-[#806B59]">
-                By <span className="font-medium text-[#65452F]">{product.brand}</span>
+                By{" "}
+                <span className="font-medium text-[#65452F]">
+                  {product.brand}
+                </span>
               </p>
             )}
 
-            {Number(product.ratings) > 0 && (
+            {rating > 0 && (
               <div className="mt-5 flex items-center gap-2 text-[#A58265]">
                 <Star className="h-4 w-4 fill-current" />
                 <span className="text-sm font-semibold text-[#65452F]">
-                  {Number(product.ratings).toFixed(1)}
+                  {rating.toFixed(1)}
                 </span>
                 <span className="text-xs text-[#A18A74]">
-                  Customer rating
+                  {isDemo && product.rating?.count
+                    ? `(${product.rating.count} ratings)`
+                    : "Customer rating"}
                 </span>
               </div>
             )}
 
             <div className="mt-7 border-y border-[#DFD0BF] py-6">
               <p className="font-serif text-4xl text-[#65452F]">
-                {formatPrice(product.price)}
+                {price}
               </p>
 
               <div className="mt-5">
-                {inStock ? (
+                {isDemo ? (
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#A58265]">
+                    <AlertCircle className="h-4 w-4" />
+                    Demo product — not available for purchase
+                  </span>
+                ) : inStock ? (
                   <span className="inline-flex items-center gap-2 text-xs font-medium text-[#54734F]">
                     <CheckCircle2 className="h-4 w-4" />
                     {hasStockInfo
@@ -261,6 +301,19 @@ export default function ProductDetails() {
                 )}
               </div>
             </div>
+
+            {isDemo && (
+              <div className="mt-6 border border-[#E5D9CC] bg-[#FFFCF8] p-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#65452F]">
+                  Sample catalogue item
+                </p>
+                <p className="mt-2 text-xs leading-6 text-[#806B59]">
+                  This product is provided by an external demo API. It is
+                  displayed for catalogue demonstration only and cannot be
+                  purchased or fulfilled through ShopSphere.
+                </p>
+              </div>
+            )}
 
             {product.description && (
               <div className="mt-7">
@@ -317,7 +370,7 @@ export default function ProductDetails() {
                   className="inline-flex flex-1 items-center justify-center gap-2 bg-[#65452F] px-6 py-4 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition hover:bg-[#38271E] disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
                 >
                   <ShoppingCart className="h-4 w-4" />
-                  {added ? "Added to cart" : "Add to cart"}
+                  {isDemo ? "Demo Only" : added ? "Added to cart" : "Add to cart"}
                 </button>
 
                 <button

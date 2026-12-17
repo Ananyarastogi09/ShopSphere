@@ -127,9 +127,9 @@ export default function Products() {
       if (applied.maxPrice !== "") params.maxPrice = applied.maxPrice;
 
       try {
-        const res = await api.get("/products", {
-          params,
-          signal: controller.signal,
+        const res = await api.get("/products/catalog", {
+            params,
+            signal: controller.signal,
         });
 
         const list = extractProducts(res.data);
@@ -342,7 +342,7 @@ export default function Products() {
                     <input
                       type="number"
                       min="0"
-                      step="any"
+                      step="100"
                       inputMode="decimal"
                       value={minPrice}
                       onChange={(e) => setMinPrice(e.target.value)}
@@ -356,7 +356,7 @@ export default function Products() {
                     <input
                       type="number"
                       min="0"
-                      step="any"
+                      step="100"
                       inputMode="decimal"
                       value={maxPrice}
                       onChange={(e) => setMaxPrice(e.target.value)}

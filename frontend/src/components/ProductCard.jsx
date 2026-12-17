@@ -12,7 +12,20 @@ import {
 export default function ProductCard({ product }) {
   const id = getProductId(product);
   const image = getProductImages(product)[0];
-  const outOfStock = Number(product.stock) <= 0;
+
+  const isDemo = product.source === "external";
+  const outOfStock = !isDemo && Number(product.stock) <= 0;
+
+  const rating = Number(
+    product.rating?.rate ?? product.ratings ?? 0
+  );
+
+  const price = isDemo
+    ? new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(product.price)
+    : formatPrice(product.price);
 
   const [added, setAdded] = useState(false);
   const timerRef = useRef(null);
@@ -54,6 +67,12 @@ export default function ProductCard({ product }) {
           </div>
         )}
 
+        {isDemo && (
+          <span className="absolute right-3 top-3 bg-[#A58265] px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-white">
+            Demo Product
+          </span>
+        )}
+
         {outOfStock && (
           <span className="absolute left-3 top-3 bg-[#38271E]/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-white">
             Out of stock
@@ -88,25 +107,40 @@ export default function ProductCard({ product }) {
           </p>
         )}
 
-        {Number(product.ratings) > 0 && (
+        {isDemo && (
+          <p className="mt-2 text-[10px] leading-relaxed text-[#927B65]">
+            Sample catalogue item · Not available for purchase
+          </p>
+        )}
+
+        {rating > 0 && (
           <div className="mt-3 flex items-center gap-1.5 text-xs text-[#A58265]">
             <Star className="h-3.5 w-3.5 fill-current" />
             <span className="font-medium text-[#65452F]">
-              {Number(product.ratings).toFixed(1)}
+              {rating.toFixed(1)}
             </span>
+            {product.rating?.count > 0 && (
+              <span className="text-[#927B65]">
+                ({product.rating.count})
+              </span>
+            )}
           </div>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#EDE4DA] pt-4 mt-4">
+        <div className="mt-auto mt-4 flex items-center justify-between gap-2 border-t border-[#EDE4DA] pt-4">
           <span className="font-serif text-lg font-semibold text-[#65452F]">
-            {formatPrice(product.price)}
+            {price}
           </span>
 
           <button
             type="button"
             onClick={handleAdd}
-            disabled={outOfStock}
-            aria-label={`Add ${product.name} to cart`}
+            disabled={isDemo || outOfStock}
+            aria-label={
+              isDemo
+                ? `${product.name} is a demo product`
+                : `Add ${product.name} to cart`
+            }
             className={`inline-flex items-center gap-2 px-3 py-2.5 text-[9px] font-semibold uppercase tracking-[0.12em] transition ${
               added
                 ? "bg-[#E9DCCB] text-[#65452F]"
@@ -114,7 +148,7 @@ export default function ProductCard({ product }) {
             } disabled:cursor-not-allowed disabled:bg-[#D9C3AC] disabled:text-[#806B59]`}
           >
             <ShoppingCart className="h-3.5 w-3.5" />
-            {added ? "Added" : "Add"}
+            {isDemo ? "Demo Only" : added ? "Added" : "Add"}
           </button>
         </div>
       </div>

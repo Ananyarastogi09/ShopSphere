@@ -1,4 +1,6 @@
+
 import express from "express";
+
 import {
     createProduct,
     getProducts,
@@ -8,6 +10,11 @@ import {
 } from "../controllers/product.controller.js";
 
 import {
+    getExternalProducts,
+    getCatalogProducts
+} from "../controllers/externalProduct.controller.js";
+
+import {
     verifyToken,
     verifyAdmin
 } from "../middleware/authMiddleware.js";
@@ -15,6 +22,8 @@ import {
 const router = express.Router();
 
 router.get("/", getProducts);
+router.get("/external", getExternalProducts);
+router.get("/catalog", getCatalogProducts);
 router.get("/:id", getProductById);
 
 router.post("/", verifyToken, verifyAdmin, createProduct);
