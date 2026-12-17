@@ -2,39 +2,50 @@
 import { Product } from "../models/product.model.js";
 
 const fetchExternalProducts = async () => {
-    const response = await fetch("https://fakestoreapi.com/products", {
-        method: "GET",
-        headers: {
-            "Accept": "application/json",
-            "User-Agent": "ShopSphere/1.0"
-        },
-        signal: AbortSignal.timeout(12000)
-    });
+    const response = await fetch(
+        "https://dummyjson.com/products?limit=20",
+        {
+            method: "GET",
+            headers: {
+                Accept: "application/json"
+            },
+            signal: AbortSignal.timeout(12000)
+        }
+    );
+
     if (!response.ok) {
-        throw new Error(`Fake Store API returned status ${response.status}`);
+        throw new Error(
+            `DummyJSON API returned status ${response.status}`
+        );
     }
 
-    const products = await response.json();
+    const data = await response.json();
 
-    if (!Array.isArray(products)) {
-        throw new Error("Invalid response from Fake Store API");
+    if (!Array.isArray(data.products)) {
+        throw new Error("Invalid response from DummyJSON API");
     }
 
-    return products.map((product) => ({
+    return data.products.map((product) => ({
         _id: `external-${product.id}`,
         name: product.title,
         description: product.description,
         price: product.price,
         category: product.category,
-        brand: "",
-        images: [product.image],
-        rating: product.rating,
+        brand: product.brand || "",
+        images:
+            Array.isArray(product.images) && product.images.length > 0
+                ? product.images
+                : [product.thumbnail].filter(Boolean),
+        rating: {
+            rate: product.rating,
+            count: product.reviews?.length || 0
+        },
         source: "external",
         currency: "USD"
     }));
 };
 
-// Fetch Fake Store API products
+// Fetch DummyJSON products
 export const getExternalProducts = async (req, res) => {
     try {
         const products = await fetchExternalProducts();
@@ -53,7 +64,7 @@ export const getExternalProducts = async (req, res) => {
     }
 };
 
-// Fetch combined MongoDB + Fake Store catalogue
+// Fetch combined MongoDB + DummyJSON catalogue
 export const getCatalogProducts = async (req, res) => {
     try {
         const {
@@ -83,7 +94,7 @@ export const getCatalogProducts = async (req, res) => {
         try {
             externalProducts = await fetchExternalProducts();
         } catch (error) {
-            console.error("Fake Store API unavailable:", error.message);
+            console.error("DummyJSON API unavailable:", error.message);
         }
 
         let products = [
