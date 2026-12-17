@@ -3,9 +3,13 @@ import { Product } from "../models/product.model.js";
 
 const fetchExternalProducts = async () => {
     const response = await fetch("https://fakestoreapi.com/products", {
+        method: "GET",
+        headers: {
+            "Accept": "application/json",
+            "User-Agent": "ShopSphere/1.0"
+        },
         signal: AbortSignal.timeout(12000)
     });
-
     if (!response.ok) {
         throw new Error(`Fake Store API returned status ${response.status}`);
     }
