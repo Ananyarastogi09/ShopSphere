@@ -25,7 +25,12 @@ const fetchExternalProducts = async () => {
         throw new Error("Invalid response from DummyJSON API");
     }
 
-    return data.products.map((product) => ({
+    return data.products
+    .filter(
+        (product) =>
+            String(product.category || "").toLowerCase() !== "groceries"
+    )
+    .map((product) => ({
         _id: `external-${product.id}`,
         name: product.title,
         description: product.description,
