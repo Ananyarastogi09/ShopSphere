@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import {
@@ -6,7 +5,8 @@ import {
     getMyOrders,
     getOrderById,
     getAllOrders,
-    updateOrderStatus
+    updateOrderStatus,
+    getAdminDashboardStats
 } from "../controllers/order.controller.js";
 
 import {
@@ -19,6 +19,7 @@ const router = express.Router();
 router.post("/", verifyToken, createOrder);
 router.get("/my-orders", verifyToken, getMyOrders);
 router.get("/all", verifyToken, verifyAdmin, getAllOrders);
+router.get("/admin/dashboard", verifyToken, verifyAdmin, getAdminDashboardStats);
 router.patch("/:id/status", verifyToken, verifyAdmin, updateOrderStatus);
 router.get("/:id", verifyToken, getOrderById);
 

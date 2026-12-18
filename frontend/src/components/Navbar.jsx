@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Menu, ShoppingBag, X } from "lucide-react";
@@ -97,9 +96,14 @@ export default function Navbar() {
           ) : (
             <>
               {userRole === "admin" ? (
-                <Link to="/admin/orders" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]">
-                  Admin Orders
-                </Link>
+                <>
+                  <Link to="/admin/dashboard" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]">
+                    Dashboard
+                  </Link>
+                  <Link to="/admin/orders" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]">
+                    Admin Orders
+                  </Link>
+                </>
               ) : (
                 <Link to="/my-orders" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]">
                   My Orders
@@ -159,9 +163,14 @@ export default function Navbar() {
             ) : (
               <>
                 {userRole === "admin" ? (
-                  <NavLink to="/admin/orders" onClick={closeMenu} className={navLinkClass}>
-                    Admin Orders
-                  </NavLink>
+                  <>
+                    <NavLink to="/admin/dashboard" onClick={closeMenu} className={navLinkClass}>
+                      Dashboard
+                    </NavLink>
+                    <NavLink to="/admin/orders" onClick={closeMenu} className={navLinkClass}>
+                      Admin Orders
+                    </NavLink>
+                  </>
                 ) : (
                   <NavLink to="/my-orders" onClick={closeMenu} className={navLinkClass}>
                     My Orders

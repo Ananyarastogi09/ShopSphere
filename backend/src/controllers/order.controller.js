@@ -324,4 +324,91 @@ export const updateOrderStatus = async (req, res) => {
         }
     }
 };
+export const getAdminDashboardStats = async (req, res) => {
+    try {
+        const [
+            totalOrders,
+            totalCustomers,
+            totalProducts,
+            lowStockProducts,
+            revenueResult,
+            recentOrders,
+            salesOverview
+        ] = await Promise.all([
+            Order.countDocuments(),
+
+            (await Order.distinct("user")).length,
+
+            Product.countDocuments({ isActive: true }),
+
+            Product.find({
+                isActive: true,
+                stock: { $lte: 5 }
+            }).select("name price stock images category").sort({ stock: 1 }).limit(10),
+
+            Order.aggregate([
+                {
+                    $match: {
+                        orderStatus: { $ne: "Cancelled" }
+                    }
+                },
+                {
+                    $group: {
+                        _id: null,
+                        total: { $sum: "$totalPrice" }
+                    }
+                }
+            ]),
+
+            Order.find()
+                .populate("user", "fullname email")
+                .sort({ createdAt: -1 })
+                .limit(5),
+
+            Order.aggregate([
+                {
+                    $match: {
+                        orderStatus: { $ne: "Cancelled" },
+                        createdAt: {
+                            $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+                        }
+                    }
+                },
+                {
+                    $group: {
+                        _id: {
+                            $dateToString: {
+                                format: "%Y-%m-%d",
+                                date: "$createdAt"
+                            }
+                        },
+                        revenue: { $sum: "$totalPrice" },
+                        orders: { $sum: 1 }
+                    }
+                },
+                { $sort: { _id: 1 } }
+            ])
+        ]);
+
+        return res.status(200).json({
+            stats: {
+                totalOrders,
+                totalCustomers,
+                totalProducts,
+                lowStockCount: lowStockProducts.length,
+                totalRevenue: revenueResult[0]?.total || 0
+            },
+            lowStockProducts,
+            recentOrders,
+            salesOverview
+        });
+
+    } catch (error) {
+        console.error("Admin dashboard error:", error);
+
+        return res.status(500).json({
+            message: "Failed to fetch dashboard statistics"
+        });
+    }
+};
 
