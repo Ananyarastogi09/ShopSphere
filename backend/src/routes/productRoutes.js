@@ -11,7 +11,8 @@ import {
 
 import {
     getExternalProducts,
-    getCatalogProducts
+    getCatalogProducts,
+    getCatalogCategories
 } from "../controllers/externalProduct.controller.js";
 
 import {
@@ -23,6 +24,7 @@ const router = express.Router();
 
 router.get("/", getProducts);
 router.get("/external", getExternalProducts);
+router.get("/categories", getCatalogCategories);
 router.get("/catalog", getCatalogProducts);
 router.get("/:id", getProductById);
 

@@ -23,13 +23,15 @@ import {
 
 const LIMIT = 12;
 
-const BASE_CATEGORIES = [
-  "Electronics",
-  "Audio",
-  "Fashion",
-  "Home",
-  "Sports",
-  "Beauty",
+const CATEGORIES = [
+  { name: "Audio", value: "Audio" },
+  { name: "Beauty", value: "Beauty" },
+  { name: "Electronics", value: "Electronics" },
+  { name: "Fashion", value: "Fashion" },
+  { name: "Home", value: "Home" },
+  { name: "Sports", value: "Sports" },
+  { name: "Fragrances", value: "Fragrances" },
+  { name: "Furniture", value: "Furniture" },
 ];
 
 export default function Products() {
@@ -67,7 +69,6 @@ export default function Products() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
-  const [seenCategories, setSeenCategories] = useState([]);
 
   useEffect(() => {
     setSearchText(applied.search);
@@ -128,8 +129,8 @@ export default function Products() {
 
       try {
         const res = await api.get("/products/catalog", {
-            params,
-            signal: controller.signal,
+          params,
+          signal: controller.signal,
         });
 
         const list = extractProducts(res.data);
@@ -138,14 +139,6 @@ export default function Products() {
         setPagination(
           extractPagination(res.data, applied.page, LIMIT)
         );
-
-        setSeenCategories((previous) => {
-          const found = list
-            .map((product) => product.category)
-            .filter(Boolean);
-
-          return Array.from(new Set([...previous, ...found]));
-        });
       } catch (err) {
         if (err.code === "ERR_CANCELED") return;
 
@@ -162,19 +155,6 @@ export default function Products() {
 
     return () => controller.abort();
   }, [applied, reloadKey]);
-
-  const categories = useMemo(() => {
-    const categorySet = new Set([
-      ...BASE_CATEGORIES,
-      ...seenCategories,
-    ]);
-
-    if (applied.category) {
-      categorySet.add(applied.category);
-    }
-
-    return Array.from(categorySet).sort();
-  }, [seenCategories, applied.category]);
 
   const applyPrice = (e) => {
     e.preventDefault();
@@ -241,7 +221,6 @@ export default function Products() {
   return (
     <main className="min-h-screen bg-[#F4EDE3] text-[#38271E]">
       <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12">
-
         <header className="border-b border-[#DFD0BF] pb-8">
           <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A58265]">
             The ShopSphere Collection
@@ -295,10 +274,8 @@ export default function Products() {
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[260px_1fr]">
-
           <aside className={`${showFilters ? "block" : "hidden"} lg:block`}>
             <div className="space-y-7 border border-[#E5D9CC] bg-[#FFFCF8] p-5 lg:sticky lg:top-6">
-
               <div>
                 <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A58265]">
                   Refine your search
@@ -324,9 +301,9 @@ export default function Products() {
                 >
                   <option value="">All categories</option>
 
-                  {categories.map((category) => (
-                    <option key={category} value={category}>
-                      {category}
+                  {CATEGORIES.map(({ name, value }) => (
+                    <option key={name} value={value}>
+                      {name}
                     </option>
                   ))}
                 </select>
@@ -397,12 +374,10 @@ export default function Products() {
                   Reset filters
                 </button>
               </div>
-
             </div>
           </aside>
 
           <section>
-
             {loading ? (
               <div className="flex items-center justify-center gap-3 py-32 text-[#806B59]">
                 <Loader2 className="h-6 w-6 animate-spin text-[#A58265]" />
@@ -516,7 +491,6 @@ export default function Products() {
                 )}
               </>
             )}
-
           </section>
         </div>
       </div>

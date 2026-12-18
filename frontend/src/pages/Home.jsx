@@ -26,12 +26,14 @@ import {
 } from "../utils/helpers";
 
 const CATEGORIES = [
-  { name: "Electronics", icon: Laptop },
-  { name: "Audio", icon: Headphones },
-  { name: "Fashion", icon: Shirt },
-  { name: "Home", icon: HomeIcon },
-  { name: "Sports", icon: Dumbbell },
-  { name: "Beauty", icon: Sparkles },
+  { name: "Audio", category: "Audio", icon: Headphones },
+  { name: "Beauty", category: "Beauty", icon: Sparkles },
+  { name: "Electronics", category: "Electronics", icon: Laptop },
+  { name: "Fashion", category: "Fashion", icon: Shirt },
+  { name: "Home", category: "Home", icon: HomeIcon },
+  { name: "Sports", category: "Sports", icon: Dumbbell },
+  { name: "Fragrances", category: "Fragrances", icon: Sparkles },
+  { name: "Furniture", category: "Furniture", icon: ShoppingBag },
 ];
 
 const BENEFITS = [
@@ -91,14 +93,12 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#F4EDE3] text-[#332319]">
-
       <div className="bg-[#65452F] px-4 py-2 text-center text-[10px] font-medium tracking-[0.2em] text-[#F8F1E8] sm:text-xs">
         A LITTLE SOMETHING SPECIAL, JUST FOR YOU
       </div>
 
       <section className="mx-auto max-w-[1440px] px-5 pb-16 pt-12 sm:px-10 sm:pb-24 sm:pt-16 lg:px-16">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-
           <div className="order-2 text-center lg:order-1 lg:text-left">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#96775D]">
               Discover the ShopSphere collection
@@ -176,7 +176,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -194,11 +193,11 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-5">
-            {CATEGORIES.map(({ name, icon: Icon }) => (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4 lg:gap-5">
+            {CATEGORIES.map(({ name, category, icon: Icon }) => (
               <Link
                 key={name}
-                to={`/products?category=${encodeURIComponent(name)}`}
+                to={`/products?category=${encodeURIComponent(category)}`}
                 className="group flex flex-col items-center gap-4 border border-[#E8DED2] bg-[#F7F1E9] px-3 py-7 transition duration-300 hover:-translate-y-1 hover:border-[#A58265] hover:bg-white"
               >
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E9DCCB] text-[#76543E] transition group-hover:bg-[#65452F] group-hover:text-white">
@@ -298,7 +297,6 @@ export default function Home() {
       <footer className="bg-[#38271E] text-[#F4EDE3]">
         <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-10 lg:px-16">
           <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-
             <div className="sm:col-span-2">
               <Link
                 to="/"

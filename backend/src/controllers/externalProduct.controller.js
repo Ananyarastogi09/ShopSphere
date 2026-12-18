@@ -1,9 +1,45 @@
 
 import { Product } from "../models/product.model.js";
 
+const CATEGORY_GROUPS = {
+    electronics: [
+        "smartphones",
+        "laptops",
+        "tablets"
+    ],
+    fashion: [
+        "tops",
+        "mens-shirts",
+        "mens-shoes",
+        "womens-dresses",
+        "womens-shoes",
+        "womens-bags",
+        "sunglasses"
+    ]
+};
+
+const EXTERNAL_CATEGORY_MAP = {
+    beauty: "Beauty",
+    "skin-care": "Beauty",
+    smartphones: "Electronics",
+    laptops: "Electronics",
+    tablets: "Electronics",
+    tops: "Fashion",
+    "mens-shirts": "Fashion",
+    "mens-shoes": "Fashion",
+    "womens-dresses": "Fashion",
+    "womens-shoes": "Fashion",
+    "womens-bags": "Fashion",
+    sunglasses: "Fashion",
+    "home-decoration": "Home",
+    "sports-accessories": "Sports",
+    fragrances: "Fragrances",
+    furniture: "Furniture"
+};
+
 const fetchExternalProducts = async () => {
     const response = await fetch(
-        "https://dummyjson.com/products?limit=20",
+        "https://dummyjson.com/products?limit=0",
         {
             method: "GET",
             headers: {
@@ -14,9 +50,7 @@ const fetchExternalProducts = async () => {
     );
 
     if (!response.ok) {
-        throw new Error(
-            `DummyJSON API returned status ${response.status}`
-        );
+        throw new Error(`DummyJSON API returned status ${response.status}`);
     }
 
     const data = await response.json();
@@ -26,31 +60,38 @@ const fetchExternalProducts = async () => {
     }
 
     return data.products
-    .filter(
-        (product) =>
-            String(product.category || "").toLowerCase() !== "groceries"
-    )
-    .map((product) => ({
-        _id: `external-${product.id}`,
-        name: product.title,
-        description: product.description,
-        price: product.price,
-        category: product.category,
-        brand: product.brand || "",
-        images:
-            Array.isArray(product.images) && product.images.length > 0
-                ? product.images
-                : [product.thumbnail].filter(Boolean),
-        rating: {
-            rate: product.rating,
-            count: product.reviews?.length || 0
-        },
-        source: "external",
-        currency: "USD"
-    }));
+        .filter((product) => {
+            const category = String(product.category || "").toLowerCase();
+
+            return Object.prototype.hasOwnProperty.call(
+                EXTERNAL_CATEGORY_MAP,
+                category
+            );
+        })
+        .map((product) => {
+            const category = String(product.category || "").toLowerCase();
+
+            return {
+                _id: `external-${product.id}`,
+                name: product.title,
+                description: product.description,
+                price: product.price,
+                category: EXTERNAL_CATEGORY_MAP[category],
+                brand: product.brand || "",
+                images:
+                    Array.isArray(product.images) && product.images.length > 0
+                        ? product.images
+                        : [product.thumbnail].filter(Boolean),
+                rating: {
+                    rate: product.rating,
+                    count: product.reviews?.length || 0
+                },
+                source: "external",
+                currency: "USD"
+            };
+        });
 };
 
-// Fetch DummyJSON products
 export const getExternalProducts = async (req, res) => {
     try {
         const products = await fetchExternalProducts();
@@ -69,7 +110,21 @@ export const getExternalProducts = async (req, res) => {
     }
 };
 
-// Fetch combined MongoDB + DummyJSON catalogue
+export const getCatalogCategories = async (req, res) => {
+    return res.status(200).json({
+        categories: [
+            "Audio",
+            "Beauty",
+            "Electronics",
+            "Fashion",
+            "Home",
+            "Sports",
+            "Fragrances",
+            "Furniture"
+        ]
+    });
+};
+
 export const getCatalogProducts = async (req, res) => {
     try {
         const {
@@ -123,11 +178,23 @@ export const getCatalogProducts = async (req, res) => {
         }
 
         if (category) {
-            products = products.filter(
-                (product) =>
-                    String(product.category || "").toLowerCase() ===
-                    category.toLowerCase()
-            );
+            const selectedCategory = category.toLowerCase();
+            const groupedCategories = CATEGORY_GROUPS[selectedCategory];
+
+            products = products.filter((product) => {
+                const productCategory = String(
+                    product.category || ""
+                ).toLowerCase();
+
+                if (groupedCategories) {
+                    return (
+                        groupedCategories.includes(productCategory) ||
+                        productCategory === selectedCategory
+                    );
+                }
+
+                return productCategory === selectedCategory;
+            });
         }
 
         if (minPrice !== undefined && minPrice !== "") {
@@ -156,7 +223,6 @@ export const getCatalogProducts = async (req, res) => {
             totalPages,
             products: paginatedProducts
         });
-
     } catch (error) {
         console.error("Catalogue error:", error.message);
 
