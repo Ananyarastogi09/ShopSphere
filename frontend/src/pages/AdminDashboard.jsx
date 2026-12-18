@@ -323,19 +323,27 @@ export default function AdminDashboard() {
             </section>
 
             <div className="mt-8 flex flex-wrap gap-5">
-              <Link
-                to="/admin/orders"
-                className="text-xs font-semibold uppercase tracking-wider text-[#65452F] underline underline-offset-4"
-              >
-                Manage orders
-              </Link>
-              <Link
-                to="/products"
-                className="text-xs font-semibold uppercase tracking-wider text-[#65452F] underline underline-offset-4"
-              >
-                View store
-              </Link>
-            </div>
+            <Link
+              to="/admin/orders"
+              className="text-xs font-semibold uppercase tracking-wider text-[#65452F] underline underline-offset-4"
+            >
+              Manage orders
+            </Link>
+
+            <Link
+              to="/admin/products"
+              className="text-xs font-semibold uppercase tracking-wider text-[#65452F] underline underline-offset-4"
+            >
+              Manage products
+            </Link>
+
+            <Link
+              to="/products"
+              className="text-xs font-semibold uppercase tracking-wider text-[#65452F] underline underline-offset-4"
+            >
+              View store
+            </Link>
+          </div>
           </>
         )}
       </div>
