@@ -1,3 +1,4 @@
+
 import { User } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 
@@ -107,6 +108,46 @@ export const loginUser = async (req, res) => {
     } catch (error) {
         return res.status(500).json({
             message: error.message
+        });
+    }
+};
+
+export const refreshAccessToken = async (req, res) => {
+    try {
+        const incomingRefreshToken = req.body.refreshToken;
+
+        if (!incomingRefreshToken) {
+            return res.status(401).json({
+                message: "Refresh token required"
+            });
+        }
+
+        const decoded = jwt.verify(
+            incomingRefreshToken,
+            process.env.REFRESH_TOKEN_SECRET
+        );
+
+        const user = await User.findById(decoded._id);
+
+        if (!user || user.refreshToken !== incomingRefreshToken) {
+            return res.status(401).json({
+                message: "Invalid or expired refresh token. Please log in again."
+            });
+        }
+
+        const { accessToken, refreshToken } = generateTokens(user);
+
+        user.refreshToken = refreshToken;
+        await user.save({ validateBeforeSave: false });
+
+        return res.status(200).json({
+            accessToken,
+            refreshToken
+        });
+
+    } catch (error) {
+        return res.status(401).json({
+            message: "Invalid or expired refresh token. Please log in again."
         });
     }
 };

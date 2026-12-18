@@ -2,7 +2,11 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import { useCart } from "../utils/helpers";
+import {
+  useCart,
+  saveCartForCurrentUser,
+  clearActiveCart,
+} from "../utils/helpers";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -40,6 +44,9 @@ export default function Navbar() {
   const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = () => {
+    saveCartForCurrentUser();
+    clearActiveCart();
+
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
     localStorage.removeItem("user");
@@ -72,7 +79,6 @@ export default function Navbar() {
           <NavLink to="/" end className={navLinkClass}>
             Home
           </NavLink>
-
           <NavLink to="/products" className={navLinkClass}>
             Shop
           </NavLink>
@@ -84,7 +90,6 @@ export default function Navbar() {
               <Link to="/login" className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]">
                 Login
               </Link>
-
               <Link to="/register" className="bg-[#65452F] px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-white hover:bg-[#38271E]">
                 Sign up
               </Link>
@@ -100,23 +105,14 @@ export default function Navbar() {
                   My Orders
                 </Link>
               )}
-
-              <button
-                onClick={handleLogout}
-                className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]"
-              >
+              <button onClick={handleLogout} className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#806B59] hover:text-[#65452F]">
                 Logout
               </button>
             </>
           )}
 
-          <Link
-            to="/cart"
-            aria-label={`Shopping bag with ${count} items`}
-            className="relative text-[#65452F] hover:text-[#A58265]"
-          >
+          <Link to="/cart" aria-label={`Shopping bag with ${count} items`} className="relative text-[#65452F] hover:text-[#A58265]">
             <ShoppingBag className="h-5 w-5" />
-
             {count > 0 && (
               <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#65452F] px-1 text-[9px] font-semibold text-white">
                 {count > 99 ? "99+" : count}
@@ -126,13 +122,8 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-5 md:hidden">
-          <Link
-            to="/cart"
-            aria-label={`Shopping bag with ${count} items`}
-            className="relative text-[#65452F]"
-          >
+          <Link to="/cart" aria-label={`Shopping bag with ${count} items`} className="relative text-[#65452F]">
             <ShoppingBag className="h-5 w-5" />
-
             {count > 0 && (
               <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#65452F] px-1 text-[9px] font-semibold text-white">
                 {count > 99 ? "99+" : count}
@@ -140,18 +131,8 @@ export default function Navbar() {
             )}
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            className="text-[#65452F]"
-          >
-            {menuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
+          <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} className="text-[#65452F]">
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
@@ -162,7 +143,6 @@ export default function Navbar() {
             <NavLink to="/" end onClick={closeMenu} className={navLinkClass}>
               Home
             </NavLink>
-
             <NavLink to="/products" onClick={closeMenu} className={navLinkClass}>
               Shop
             </NavLink>
@@ -172,7 +152,6 @@ export default function Navbar() {
                 <NavLink to="/login" onClick={closeMenu} className={navLinkClass}>
                   Login
                 </NavLink>
-
                 <NavLink to="/register" onClick={closeMenu} className={navLinkClass}>
                   Sign up
                 </NavLink>
@@ -188,11 +167,7 @@ export default function Navbar() {
                     My Orders
                   </NavLink>
                 )}
-
-                <button
-                  onClick={handleLogout}
-                  className="text-left text-[10px] font-semibold uppercase tracking-[0.18em] text-[#806B59] hover:text-[#65452F]"
-                >
+                <button onClick={handleLogout} className="text-left text-[10px] font-semibold uppercase tracking-[0.18em] text-[#806B59] hover:text-[#65452F]">
                   Logout
                 </button>
               </>

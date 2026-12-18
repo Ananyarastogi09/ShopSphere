@@ -99,9 +99,20 @@ export const getProductImages = (p) => {
 const CART_KEY = "shopsphere_cart";
 const CART_EVENT = "shopsphere:cart-updated";
 
+const getCurrentUserId = () => {
+  try {
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    return user?._id || user?.id || null;
+  } catch {
+    return null;
+  }
+};
+
+const getUserCartKey = (userId) => `shopsphere_cart_${userId}`;
+
 export const readCart = () => {
   try {
-    const parsed = JSON.parse(localStorage.getItem(CART_KEY));
+    const parsed = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -111,6 +122,58 @@ export const readCart = () => {
 const writeCart = (items) => {
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(items));
+
+    const userId = getCurrentUserId();
+
+    if (userId) {
+      localStorage.setItem(getUserCartKey(userId), JSON.stringify(items));
+    }
+  } catch {
+    return;
+  }
+
+  window.dispatchEvent(new Event(CART_EVENT));
+};
+
+export const saveCartForCurrentUser = () => {
+  const userId = getCurrentUserId();
+
+  if (!userId) return;
+
+  try {
+    localStorage.setItem(
+      getUserCartKey(userId),
+      JSON.stringify(readCart())
+    );
+  } catch {
+    return;
+  }
+};
+
+export const syncCartForUser = (user) => {
+  const userId = user?._id || user?.id;
+
+  if (!userId) return;
+
+  try {
+    const savedCart = JSON.parse(
+      localStorage.getItem(getUserCartKey(userId)) || "[]"
+    );
+
+    localStorage.setItem(
+      CART_KEY,
+      JSON.stringify(Array.isArray(savedCart) ? savedCart : [])
+    );
+  } catch {
+    localStorage.setItem(CART_KEY, "[]");
+  }
+
+  window.dispatchEvent(new Event(CART_EVENT));
+};
+
+export const clearActiveCart = () => {
+  try {
+    localStorage.setItem(CART_KEY, "[]");
   } catch {
     return;
   }
@@ -170,7 +233,21 @@ export const setCartQuantity = (id, quantity) => {
 export const removeFromCart = (id) =>
   writeCart(readCart().filter((i) => i.id !== id));
 
-export const clearCart = () => writeCart([]);
+export const clearCart = () => {
+  const userId = getCurrentUserId();
+
+  try {
+    localStorage.setItem(CART_KEY, "[]");
+
+    if (userId) {
+      localStorage.setItem(getUserCartKey(userId), "[]");
+    }
+  } catch {
+    return;
+  }
+
+  window.dispatchEvent(new Event(CART_EVENT));
+};
 
 export const useCart = () => {
   const [items, setItems] = useState(readCart);

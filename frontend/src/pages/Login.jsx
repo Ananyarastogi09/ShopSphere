@@ -14,7 +14,11 @@ import {
   MoveLeft,
 } from "lucide-react";
 import api from "../services/api";
-import { extractTokens, getErrorMessage } from "../utils/helpers";
+import {
+  extractTokens,
+  getErrorMessage,
+  syncCartForUser,
+} from "../utils/helpers";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -96,17 +100,22 @@ export default function Login() {
         );
       }
 
+      if (!user) {
+        throw new Error(
+          "Login succeeded but user information was not returned by the server."
+        );
+      }
+
       localStorage.setItem("accessToken", accessToken);
 
       if (refreshToken) {
         localStorage.setItem("refreshToken", refreshToken);
       }
 
-      if (user) {
-        localStorage.setItem("user", JSON.stringify(user));
-      }
+      localStorage.setItem("user", JSON.stringify(user));
 
-      // Notify Navbar that authentication state has changed.
+      syncCartForUser(user);
+
       window.dispatchEvent(new Event("authChange"));
 
       setSuccess("Welcome back! Redirecting...");
@@ -131,7 +140,6 @@ export default function Login() {
   return (
     <main className="min-h-screen bg-[#F4EDE3] px-4 py-10 sm:px-8">
       <div className="mx-auto max-w-[1200px]">
-
         <div className="flex items-center justify-between border-b border-[#DFD0BF] pb-6">
           <Link
             to="/"
@@ -150,7 +158,6 @@ export default function Login() {
         </div>
 
         <div className="grid min-h-[650px] items-center gap-12 py-12 lg:grid-cols-2 lg:gap-20">
-
           <div className="hidden lg:block">
             <div className="relative overflow-hidden bg-[#E5D5C3]">
               <img
@@ -181,7 +188,6 @@ export default function Login() {
           </div>
 
           <div className="mx-auto w-full max-w-md">
-
             <div className="mb-8 text-center lg:text-left">
               <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#E9DCCB] text-[#76543E] lg:mx-0">
                 <ShoppingBag className="h-5 w-5" />
@@ -201,7 +207,6 @@ export default function Login() {
             </div>
 
             <div className="border border-[#E5D9CC] bg-[#FFFCF8] p-6 shadow-[0_12px_40px_rgba(74,48,30,0.05)] sm:p-9">
-
               {serverError && (
                 <div
                   role="alert"
@@ -223,7 +228,6 @@ export default function Login() {
               )}
 
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
-
                 <div>
                   <label
                     htmlFor="email"
@@ -318,7 +322,6 @@ export default function Login() {
                     </>
                   )}
                 </button>
-
               </form>
 
               <div className="mt-8 border-t border-[#E9DED2] pt-6 text-center">
@@ -333,13 +336,11 @@ export default function Login() {
                   Create an account
                 </Link>
               </div>
-
             </div>
 
             <p className="mt-7 text-center text-[10px] tracking-[0.1em] text-[#A18A74]">
               A LITTLE SOMETHING SPECIAL, JUST FOR YOU
             </p>
-
           </div>
         </div>
       </div>
